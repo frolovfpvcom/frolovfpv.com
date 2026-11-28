@@ -209,10 +209,8 @@ body {
 
 /* Hej */
 .mg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6cqi, 110px); align-items: center; max-width: 1500px; margin: 0 auto; }
-.mg-traits { position: relative; width: 100%; max-width: 560px; aspect-ratio: 500 / 520; margin: 0 auto; }
-.mg-trait-layer { position: absolute; inset: 0; pointer-events: none; }
-.mg-trait-layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.mg-portrait { position: absolute; left: 27%; top: 17%; width: 46%; height: 66%; }
+.mg-photo { position: relative; width: 100%; max-width: 400px; aspect-ratio: 2 / 3; margin: 0 auto; }
+.mg-portrait { position: absolute; inset: 16px; }
 .mg-portrait-img { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: color-mix(in oklab, var(--mg-ink) 10%, var(--mg-paper)); }
 .mg-portrait-img img {
   width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 55%;
@@ -221,7 +219,6 @@ body {
 }
 .mg-portrait:hover .mg-portrait-img img,
 .mg-portrait:active .mg-portrait-img img { filter: grayscale(0) contrast(1); transform: scale(1.09); }
-.mg-trait { position: absolute; transform: translate(-50%, -50%); font-size: clamp(18px, 2cqi, 28px); white-space: nowrap; }
 .mg-h-hello { font-size: clamp(72px, 10.5cqi, 180px); }
 .mg-bio { max-width: 54ch; margin-top: clamp(18px, 2.4cqi, 34px); text-align: justify; hyphens: auto; }
 .mg-hello-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3cqi, 40px); }
@@ -359,7 +356,7 @@ body {
 @container (max-width: 860px) {
   .mg-two, .mg-skills-top, .mg-skills-low, .mg-why-low { grid-template-columns: minmax(0, 1fr); }
   .mg-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
-  .mg-traits { max-width: 440px; }
+  .mg-photo { max-width: 280px; }
   .mg-bio { text-align: left; hyphens: manual; }
   .mg-gear { width: min(100%, 300px); margin-top: 24px; }
   .mg-skill-list { columns: 1; }
