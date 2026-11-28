@@ -32,7 +32,7 @@ export function Hero() {
   });
 
   return (
-    <header className="relative h-[88svh] min-h-[560px] w-full overflow-hidden bg-neutral-900 text-white">
+    <header className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-neutral-900 text-white">
       <video
         autoPlay
         loop
