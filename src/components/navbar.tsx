@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { useLang, useT, type Lang } from "@/lib/lang";
 import { GenieLink } from "@/lib/smooth-scroll";
 
-const hrefs = ["/#ydelser", "/arbejde", "/ommig", "/kontakt"];
+const hrefs = ["/projekter", "/til-virksomheder", "/om-mig"];
 
 const texts = {
-  da: { links: ["Ydelser", "Arbejde", "Om mig", "Kontakt"], home: "Til forsiden", open: "Åbn menu", close: "Luk menu", switchTo: "Switch to English" },
-  en: { links: ["Services", "Work", "About me", "Contact"], home: "To the front page", open: "Open menu", close: "Close menu", switchTo: "Skift til dansk" },
+  da: { links: ["Projekter", "Til virksomheder", "Om mig"], cta: "Få et tilbud", home: "Til forsiden", open: "Åbn menu", close: "Luk menu", switchTo: "Switch to English" },
+  en: { links: ["Projects", "For businesses", "About me"], cta: "Get a quote", home: "To the front page", open: "Open menu", close: "Close menu", switchTo: "Skift til dansk" },
 };
 
 /** DA / EN switch; the active language is dark, the other faded. */
@@ -67,12 +67,22 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 md:h-20 md:px-10">
         <GenieLink href="/" aria-label={t.home} className="flex items-center gap-2.5">
-          {/* the cat always stays black on a white tile, also on top of the intro video */}
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.12)] md:h-12 md:w-12">
+          {/* Peter's own logo: black on white pages, white on top of the intro video */}
+          <span className="relative block h-12 w-[107px] md:h-14 md:w-[125px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/kat-logo-tiger.png" alt="" className="h-9 w-auto md:h-10" />
+            <img
+              src="/images/logo.svg"
+              alt="Frolov FPV"
+              className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${onVideo ? "opacity-0" : "opacity-100"}`}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-hvid.svg"
+              alt=""
+              aria-hidden="true"
+              className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${onVideo ? "opacity-100" : "opacity-0"}`}
+            />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">Frolov FPV</span>
         </GenieLink>
 
         <div className="hidden items-center gap-9 md:flex">
@@ -92,6 +102,15 @@ export function Navbar() {
             );
           })}
           <LangToggle />
+          {/* the one action every page leads to, always in reach */}
+          <GenieLink
+            href="/kontakt"
+            className={`inline-flex h-10 items-center rounded-full px-5 text-sm font-medium transition-colors ${
+              onVideo ? "bg-white text-neutral-900 hover:bg-white/85" : "bg-brand text-white hover:bg-brand-deep"
+            }`}
+          >
+            {t.cta}
+          </GenieLink>
         </div>
 
         <button
@@ -117,6 +136,13 @@ export function Navbar() {
                 {link.label}
               </GenieLink>
             ))}
+            <GenieLink
+              href="/kontakt"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-brand text-[15px] font-medium text-white"
+            >
+              {t.cta}
+            </GenieLink>
             <LangToggle />
           </div>
         </div>

@@ -52,7 +52,7 @@ export function SmoothScroll({ header, children }: { header: React.ReactNode; ch
 
   // Have every page ready before anyone clicks, so the switch never waits on the network.
   useEffect(() => {
-    ["/", "/arbejde", "/ommig", "/kontakt"].forEach((href) => router.prefetch(href));
+    ["/", "/projekter", "/til-virksomheder", "/om-mig", "/kontakt"].forEach((href) => router.prefetch(href));
   }, [router]);
 
   // A new page starts at the top. Once it has rendered and the pictures at the top

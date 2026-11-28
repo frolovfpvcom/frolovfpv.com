@@ -83,11 +83,11 @@ const droneIcon = (
   </svg>
 );
 
-const hrefs = ["/", "/arbejde", "/kontakt", "/ommig"];
+const hrefs = ["/", "/projekter", "/kontakt", "/om-mig"];
 
 const texts = {
-  da: { labels: ["Forside", "Arbejde", "Kontakt", "Om mig"], nav: "Menu" },
-  en: { labels: ["Home", "Work", "Contact", "About me"], nav: "Menu" },
+  da: { labels: ["Forside", "Projekter", "Kontakt", "Om mig"], nav: "Menu" },
+  en: { labels: ["Home", "Projects", "Contact", "About me"], nav: "Menu" },
 };
 
 const indexFor = (path: string) => {
