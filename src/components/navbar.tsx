@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { useLang, useT, type Lang } from "@/lib/lang";
 import { GenieLink } from "@/lib/smooth-scroll";
 
-const hrefs = ["/#ydelser", "/arbejde", "/ommig", "/kontakt"];
+const hrefs = ["/projekter", "/til-virksomheder", "/om-mig"];
 
 const texts = {
-  da: { links: ["Ydelser", "Arbejde", "Om mig", "Kontakt"], home: "Til forsiden", open: "Åbn menu", close: "Luk menu", switchTo: "Switch to English" },
-  en: { links: ["Services", "Work", "About me", "Contact"], home: "To the front page", open: "Open menu", close: "Close menu", switchTo: "Skift til dansk" },
+  da: { links: ["Projekter", "Til virksomheder", "Om mig"], cta: "Få et tilbud", home: "Til forsiden", open: "Åbn menu", close: "Luk menu", switchTo: "Switch to English" },
+  en: { links: ["Projects", "For businesses", "About me"], cta: "Get a quote", home: "To the front page", open: "Open menu", close: "Close menu", switchTo: "Skift til dansk" },
 };
 
 /** DA / EN switch; the active language is dark, the other faded. */
@@ -102,6 +102,15 @@ export function Navbar() {
             );
           })}
           <LangToggle />
+          {/* the one action every page leads to, always in reach */}
+          <GenieLink
+            href="/kontakt"
+            className={`inline-flex h-10 items-center rounded-full px-5 text-sm font-medium transition-colors ${
+              onVideo ? "bg-white text-neutral-900 hover:bg-white/85" : "bg-brand text-white hover:bg-brand-deep"
+            }`}
+          >
+            {t.cta}
+          </GenieLink>
         </div>
 
         <button
@@ -127,6 +136,13 @@ export function Navbar() {
                 {link.label}
               </GenieLink>
             ))}
+            <GenieLink
+              href="/kontakt"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-brand text-[15px] font-medium text-white"
+            >
+              {t.cta}
+            </GenieLink>
             <LangToggle />
           </div>
         </div>

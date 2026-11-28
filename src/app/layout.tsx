@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Serif_Display, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { MobileDock } from "@/components/mobile-dock";
 import { LangProvider } from "@/lib/lang";
 import { SmoothScroll } from "@/lib/smooth-scroll";
+import { JsonLd, siteJsonLd } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -25,33 +24,23 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-// the notebook sections on the front page: big high-contrast serif headings and a handwritten pen
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500"],
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://frolovfpv.com"),
-  title: "Frolov FPV | FPV-dronefilm til virksomheder",
+  metadataBase: new URL(SITE_URL),
+  title: "Frolov FPV | FPV-dronevideo til virksomheder",
   description:
-    "FPV-dronefilm til virksomheder: indhold til sociale medier, one-takes og house tours til ejendomsmæglere. Få et tilbud.",
+    "FPV-dronevideo til virksomheder: boligture til ejendomsmæglere, video til hoteller og restauranter og indhold til sociale medier. Få et tilbud.",
+  keywords: ["FPV drone", "FPV dronevideo", "dronevideo", "dronefilm København", "boligvideo drone", "house tour video", "one take video", "Frolov FPV"],
+  authors: [{ name: "Peter Frolov" }],
+  openGraph: { type: "website", locale: "da_DK", siteName: "Frolov FPV" },
+  // set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="da"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${dmSerif.variable} ${caveat.variable} h-full antialiased`}
-    >
+    <html lang="da" className={`${geistSans.variable} ${instrumentSerif.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground pb-[calc(max(14px,env(safe-area-inset-bottom))+76px)] md:pb-0">
+        <JsonLd data={siteJsonLd()} />
         <LangProvider>
           <SmoothScroll
             header={
@@ -65,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </SmoothScroll>
         </LangProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -4,13 +4,27 @@ import { animate, AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { FolderFile } from "@/components/ui/glass-folder-cards";
 import { useT } from "@/lib/lang";
 import { VideoPlayer } from "@/components/ui/video-player";
 
 const texts = {
   da: { from: "fra", close: "Luk", prev: "Forrige klip", next: "Næste klip", clip: "Klip", of: "af", show: "Vis" },
   en: { from: "from", close: "Close", prev: "Previous clip", next: "Next clip", clip: "Clip", of: "of", show: "Show" },
+};
+
+/** One clip the viewer can show. */
+export type FolderFile = {
+  name: string;
+  /** A short second line under the title. */
+  meta?: string;
+  /** Poster picture (or the picture itself when there is no video). */
+  image?: string;
+  /** Full-quality video for the big player. */
+  video?: string;
+  /** A lighter copy of `video` for phones. */
+  videoMobile?: string;
+  /** Width / height of the clip, so the viewer fits it without bars (16:9 if left out). */
+  aspect?: number;
 };
 
 export type ClipSelection = {

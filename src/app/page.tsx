@@ -1,22 +1,25 @@
 import { Hero } from "@/components/hero";
-import { Hello } from "@/components/front/hello";
-import { WhyFpv } from "@/components/front/why-fpv";
-import { Skills } from "@/components/front/skills";
-import { ProjectReel } from "@/components/front/project-reel";
+import { AboutStrip, Branches, FeaturedClips } from "@/components/home";
+import { Contact } from "@/components/contact";
+import { pageMetadata } from "@/lib/seo";
 
-/* The front page: the intro video, then a notebook laid out like a CV (Peter picked the style
-   from a CV template): "Hej." with his photo and a few lines about him (the "Ydelser" link
-   lands there), Hvorfor FPV? (why FPV beats photos, handheld video and a regular drone),
-   Kompetencer, and Projekter, where the page holds still while his
-   videos play. The footer with Instagram, LinkedIn and Cookies follows from the layout. */
+export const metadata = pageMetadata({
+  title: "FPV-dronevideo til virksomheder i København | Frolov FPV",
+  description:
+    "FPV-dronevideo der flyver hele vejen igennem i ét skud: boligture til ejendomsmæglere, video til hoteller og restauranter og Reels til sociale medier. Få et tilbud.",
+  path: "/",
+});
+
+/* The front page, kept short: the intro video with what the site is, who Peter helps, the
+   three best clips, the contact panel, and one line about Peter under it (Peter's wish). */
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Hello />
-      <WhyFpv />
-      <Skills />
-      <ProjectReel />
+      <Branches />
+      <FeaturedClips />
+      <Contact variant="home" />
+      <AboutStrip />
     </main>
   );
 }

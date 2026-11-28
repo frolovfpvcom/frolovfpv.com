@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kontakt | Frolov FPV",
-  description: "Få et tilbud på FPV-dronefilm til sociale medier, one-takes eller house tours.",
-};
+export const metadata = pageMetadata({
+  title: "Kontakt: få et tilbud på FPV-dronevideo | Frolov FPV",
+  description: "Fortæl hvad I vil vise, så vender Peter tilbage med en idé og en fast pris på FPV-dronevideo til jeres virksomhed.",
+  path: "/kontakt",
+});
 
 export default function KontaktPage() {
   return (
