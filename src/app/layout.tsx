@@ -39,6 +39,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://frolovfpv.com"),
   title: "Frolov FPV | FPV-dronefilm til virksomheder",
   description:
     "FPV-dronefilm til virksomheder: indhold til sociale medier, one-takes og house tours til ejendomsmæglere. Få et tilbud.",
