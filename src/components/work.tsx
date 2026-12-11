@@ -26,15 +26,6 @@ const art = {
     gloss: 0.5,
     veins: 0.5,
   },
-  pink: {
-    style: "marble",
-    colors: ["#fff1f5", "#fbcfe0", "#f472a6", "#5a1032", "#db2777", "#fda4c8", "#fff7fa"],
-    scale: 0.72,
-    warp: 3.2,
-    angle: -0.4,
-    gloss: 0.5,
-    veins: 0.3,
-  },
 } satisfies Record<string, ArtRecipe>;
 
 type Leaf = { x: number; y: number; size: number; rotate: number; color: string; opacity?: number };
@@ -90,31 +81,25 @@ type Folder = GlassFolderProps & { label: string };
 const foldersByLang = (lang: Lang): Folder[] => [
   {
     label: lang === "da" ? "Natur" : "Nature",
-    meta: lang === "da" ? "Natur · 3 klip" : "Nature · 3 clips",
+    meta: lang === "da" ? "Natur · 2 klip" : "Nature · 2 clips",
     tone: "dark",
     glass: "#0c2a18",
     art: art.green,
     seed: 7,
     backDecor: <Leaves leaves={backLeaves} />,
     frontDecor: <Leaves leaves={frontLeaves} />,
+    // only finished clips; empty "coming soon" placeholders were taken out
     files: [
-      { name: lang === "da" ? "Gennem parken" : "Through the park", blank: true },
-      { name: lang === "da" ? "Nattelys" : "Night lights", blank: true },
+      {
+        name: lang === "da" ? "Fortunfortet" : "Fortun Fort",
+        meta: "0:18",
+        aspect: 16 / 9,
+        video: "/clips/fortunfortet-fpv-drone.mp4",
+        videoMobile: "/clips/fortunfortet-fpv-drone-720.mp4",
+        image: "/projekter/fortunfortet-fpv-drone.jpg",
+      },
       // last in the list = front of the folder and first in the opened stack
       { name: "Panoram", meta: "4K · 0:13", video: "/clips/pande-ram.mp4", image: "/clips/pande-ram.jpg" },
-    ],
-  },
-  {
-    label: "Whoopin’",
-    meta: lang === "da" ? "Hav · 3 klip" : "Sea · 3 clips",
-    tone: "light",
-    glass: "#f9c4d8",
-    art: art.pink,
-    seed: 2,
-    files: [
-      { name: lang === "da" ? "Klippekant" : "Cliff edge", blank: true },
-      { name: lang === "da" ? "Surf i solnedgang" : "Sunset surf", blank: true },
-      { name: lang === "da" ? "Tidevandshuller" : "Tide pools", blank: true },
     ],
   },
 ];

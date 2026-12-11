@@ -30,8 +30,9 @@ function LinkedInIcon() {
   );
 }
 
-// TODO: Peter's own LinkedIn profile address goes here.
-const LINKEDIN_URL = "https://www.linkedin.com/";
+// Peter's own LinkedIn profile address goes here (e.g. "https://www.linkedin.com/in/…").
+// While it's empty the LinkedIn link is hidden, so nobody lands on LinkedIn's front page.
+const LINKEDIN_URL = "";
 
 export function Footer() {
   const t = useT(texts);
@@ -55,6 +56,7 @@ export function Footer() {
             <InstagramIcon />
             @frolovfpv
           </a>
+          {LINKEDIN_URL && (
           <a
             href={LINKEDIN_URL}
             target="_blank"
@@ -65,6 +67,7 @@ export function Footer() {
             <LinkedInIcon />
             LinkedIn
           </a>
+          )}
         </div>
       </div>
     </footer>
