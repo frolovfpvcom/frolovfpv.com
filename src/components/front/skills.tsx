@@ -20,7 +20,7 @@ const tools: Tool[] = [
 const texts = {
   da: {
     title: "Kompetencer",
-    toolNote: "jeg bliver ved med at øve mig",
+    toolNote: "Software jeg bruger",
     stepsNote: "Sådan foregår det",
     steps: ["Vi snakker sammen", "Jeg flyver", "Jeg klipper", "Du får videoen"],
     intro: "Rolige, præcise ruter tæt på mennesker, biler og bygninger, og klip der passer til både hjemmesiden og de sociale medier.",
@@ -42,7 +42,7 @@ const texts = {
   },
   en: {
     title: "Skills",
-    toolNote: "I'm always practising",
+    toolNote: "Software I use",
     stepsNote: "How it works",
     steps: ["We talk it through", "I fly", "I edit", "You get the video"],
     intro: "Calm, precise routes close to people, cars and buildings, and edits that fit both your website and social media.",
